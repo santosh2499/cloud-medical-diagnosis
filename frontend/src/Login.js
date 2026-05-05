@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import "./Login.css";
 
 function Login({ onLogin }) {
   const [username, setUsername] = useState("");
@@ -22,16 +21,29 @@ function Login({ onLogin }) {
   };
 
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <div className="login-header">
-          <h1>🏥 Hospital Portal</h1>
-          <p>Medical Diagnosis System</p>
+    <div style={{
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: '100vh',
+      backgroundColor: '#f4f7f6'
+    }}>
+      <div style={{
+        padding: '40px',
+        backgroundColor: '#fff',
+        borderRadius: '8px',
+        boxShadow: '0 4px 6px rgba(0,0,0,0.1)',
+        width: '100%',
+        maxWidth: '400px'
+      }}>
+        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+          <h1 style={{ color: '#333', marginBottom: '10px' }}>Hospital Portal</h1>
+          <p style={{ color: '#666' }}>Medical Diagnosis System</p>
         </div>
 
-        <div className="login-form">
-          <div className="form-group">
-            <label htmlFor="username">Doctor Username</label>
+        <div>
+          <div style={{ marginBottom: '20px' }}>
+            <label htmlFor="username" style={{ display: 'block', marginBottom: '8px', color: '#555' }}>Doctor Username</label>
             <input
               id="username"
               type="text"
@@ -39,12 +51,18 @@ function Login({ onLogin }) {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               onKeyPress={handleKeyPress}
-              className="form-input"
+              style={{
+                width: '100%',
+                padding: '12px',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                fontSize: '16px'
+              }}
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
+          <div style={{ marginBottom: '25px' }}>
+            <label htmlFor="password" style={{ display: 'block', marginBottom: '8px', color: '#555' }}>Password</label>
             <input
               id="password"
               type="password"
@@ -52,18 +70,34 @@ function Login({ onLogin }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               onKeyPress={handleKeyPress}
-              className="form-input"
+              style={{
+                width: '100%',
+                padding: '12px',
+                border: '1px solid #ddd',
+                borderRadius: '4px',
+                fontSize: '16px'
+              }}
             />
           </div>
 
-          {error && <div className="error-message">{error}</div>}
+          {error && <div style={{ color: '#d93025', marginBottom: '15px', textAlign: 'center' }}>{error}</div>}
 
-          <button onClick={handleLogin} className="login-btn">
+          <button onClick={handleLogin} style={{
+            width: '100%',
+            padding: '12px',
+            backgroundColor: '#333',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontSize: '16px',
+            fontWeight: '600'
+          }}>
             Login
           </button>
 
-          <div className="demo-credentials">
-            <p>Demo Credentials:</p>
+          <div style={{ marginTop: '30px', padding: '15px', backgroundColor: '#f9f9f9', borderRadius: '4px', fontSize: '14px', color: '#777' }}>
+            <p style={{ marginBottom: '5px' }}>Demo Credentials:</p>
             <p>Username: <strong>doctor</strong></p>
             <p>Password: <strong>1234</strong></p>
           </div>
